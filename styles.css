@@ -65,10 +65,18 @@ html::-webkit-scrollbar { display: none; }
 
 /* ---------- Fondo ---------- */
 .dynamic-background-container { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-.ambient-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.5; }
-.glow-mono-1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%); top: -15%; left: 15%; animation: floatA 22s ease-in-out infinite alternate; }
-.glow-mono-2 { width: 700px; height: 700px; background: radial-gradient(circle, rgba(203,213,225,0.06), transparent 70%); bottom: -10%; right: 10%; animation: floatB 28s ease-in-out infinite alternate; }
-.glow-mono-3 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(255,255,255,0.04), transparent 70%); top: 45%; right: 25%; animation: floatA 18s ease-in-out infinite alternate-reverse; }
+/* Halos: un degradado con perfil de campana, ya suave por sí mismo. Antes eran degradados más pequeños con
+   filter: blur(140px), que la GPU volvía a calcular en cada fotograma de la animación; este reproduce el
+   resultado de aquel desenfoque (mismo centro, tamaño de 6 desviaciones y la misma intensidad máxima) */
+.ambient-glow {
+    position: absolute; border-radius: 50%; opacity: 0.5;
+    background: radial-gradient(closest-side, rgb(var(--glow) / var(--a)), rgb(var(--glow) / calc(var(--a) * 0.835)) 20%,
+        rgb(var(--glow) / calc(var(--a) * 0.607)) 33.3%, rgb(var(--glow) / calc(var(--a) * 0.325)) 50%,
+        rgb(var(--glow) / calc(var(--a) * 0.135)) 66.7%, rgb(var(--glow) / calc(var(--a) * 0.044)) 83.3%, rgb(var(--glow) / 0));
+}
+.glow-mono-1 { --glow: 255 255 255; --a: 0.0245; width: 930px; height: 930px; margin: -165px; top: -15%; left: 15%; animation: floatA 22s ease-in-out infinite alternate; }
+.glow-mono-2 { --glow: 203 213 225; --a: 0.0235; width: 960px; height: 960px; margin: -130px; bottom: -10%; right: 10%; animation: floatB 28s ease-in-out infinite alternate; }
+.glow-mono-3 { --glow: 255 255 255; --a: 0.0091; width: 900px; height: 900px; margin: -200px; top: 45%; right: 25%; animation: floatA 18s ease-in-out infinite alternate-reverse; }
 @keyframes floatA { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(-40px, 60px) scale(1.12); } }
 @keyframes floatB { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(50px, -50px) scale(0.92); } }
 .tech-grid-overlay {
@@ -86,8 +94,8 @@ html::-webkit-scrollbar { display: none; }
 .section-header, .section-header-compact { position: relative; z-index: 3; }
 
 .glass-card {
+    /* Sin backdrop-filter: con un fondo al 96 % el desenfoque no se veía y la GPU lo recalculaba en cada scroll */
     background: rgba(12, 15, 21, 0.96) !important;
-    -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px);
     border: 1px solid var(--border-card);
     border-radius: 20px;
     box-shadow: var(--shadow-glass);
@@ -179,6 +187,13 @@ body.trek-finale .contact-banner::after { opacity: 1; }
     .navbar, .navbar.liquid-glass.is-liquid { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(12, 15, 21, 0.96) !important; }
     .demo-pill, .demo-pill.liquid-glass.is-liquid { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg-elevated) !important; }
 }
+/* Modo ligero (lo pone main.js si el equipo no llega a ~45 fps): fuera los efectos que la GPU recalcula
+   en cada paso del scroll. Los fondos opacos son los mismos que con menos transparencia */
+html.perf-lite *, html.perf-lite *::before, html.perf-lite *::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html.perf-lite .navbar { background: rgba(12, 15, 21, 0.96) !important; }
+html.perf-lite .demo-pill { background: var(--bg-elevated) !important; }
+html.perf-lite .ambient-glow { animation: none; }
+html.perf-lite .trek-path-glow { display: none; }
 .nav-brand { display: flex; align-items: center; gap: 0.65rem; font-family: var(--font-heading); font-weight: 700; flex-shrink: 0; }
 .brand-monogram { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #fff, #94a3b8); color: #06070a; font-size: 0.8rem; font-weight: 800; }
 .nav-menu { display: flex; gap: 0.25rem; }

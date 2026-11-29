@@ -105,7 +105,9 @@
         loop();
     }
 
-    const DPR_MAX = 2;
+    // Resolución máxima del lienzo: a 2x la GPU pinta el doble de píxeles que a 1,5x y apenas se nota.
+    // En modo ligero (main.js lo activa si el equipo no llega a ~45 fps) baja a 1x.
+    let DPR_MAX = document.documentElement.classList.contains('perf-lite') ? 1 : 1.5;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, DPR_MAX));
     renderer.setClearColor(0x000000, 0);
     renderer.outputEncoding = THREE.sRGBEncoding;
@@ -389,7 +391,7 @@
     const ray = new THREE.Raycaster();
     const ndc = new THREE.Vector2();
     const pointer = { x: 0, y: 0, inside: false, px: 0, py: 0 };
-    let drag = null, velocity = 0, lastMoveT = 0, hoverIdx = -1;
+    let drag = null, velocity = 0, lastMoveT = 0, hoverIdx = -1, pointerMoved = false;
 
     function pick(clientX, clientY) {
         const r = canvas.getBoundingClientRect();
@@ -412,7 +414,7 @@
         stage.classList.add('is-dragging');
     });
     canvas.addEventListener('pointermove', (e) => {
-        pointer.px = e.clientX; pointer.py = e.clientY; pointer.inside = true;
+        pointer.px = e.clientX; pointer.py = e.clientY; pointer.inside = true; pointerMoved = true;
         const r = canvas.getBoundingClientRect();
         pointer.x = ((e.clientX - r.left) / r.width) * 2 - 1;
         pointer.y = ((e.clientY - r.top) / r.height) * 2 - 1;
@@ -442,6 +444,8 @@
     canvas.addEventListener('pointerup', endDrag);
     canvas.addEventListener('pointercancel', endDrag);
     canvas.addEventListener('pointerleave', () => { pointer.inside = false; });
+    // Con el ratón quieto, el scroll de la página también mueve las teselas bajo él: hay que volver a comprobar el hover
+    window.addEventListener('scroll', () => { if (pointer.inside) pointerMoved = true; }, { passive: true });
     /* Panel táctil y rueda horizontal: un gesto continuo, no una suma de saltos.
        - El eje se decide al empezar el gesto y se mantiene hasta que se detienen los eventos,
          así una diagonal con dos dedos no se escapa al scroll de la página.
@@ -494,10 +498,17 @@
     const tmp = new THREE.Vector3();
     let autoTimer = 0;
     const camLook = new THREE.Vector3();
+    // En reposo (sin ratón encima ni giro) solo se mueven el balanceo y el brillo: bastan 30 fps
+    // y la GPU trabaja la mitad. El margen de 4 ms evita saltarse fotogramas por pequeñas variaciones.
+    const IDLE_MS = 1000 / 30 - 4;
+
+    document.addEventListener('perf:lite', () => { DPR_MAX = 1; resize(); });
 
     function frame(now) {
         requestAnimationFrame(frame);
         if (!visible || !running) return;
+        const quiet = !drag && !wheeling && !pointer.inside && Math.abs(target - pos) < 0.002;
+        if (quiet && now - last < IDLE_MS) return;
         const dt = Math.min(0.05, (now - last) / 1000); last = now;
         const k = 1 - Math.pow(0.0008, dt);       // suavizado independiente del fps
         const t = now / 1000;
@@ -512,8 +523,11 @@
             if (autoTimer > 4.2) { autoTimer = 0; target = Math.round(target) + 1; }
         } else autoTimer = 0;
 
-        // Hover
-        const hi = (pointer.inside && !drag) ? pick(pointer.px, pointer.py) : -1;
+        // Hover: el rayo contra las teselas solo se lanza si se ha movido el ratón o el carrusel
+        const moving = Math.abs(target - pos) > 0.002 || wheeling;
+        let hi = hoverIdx;
+        if (!pointer.inside || drag) hi = -1;
+        else if (pointerMoved || moving) { hi = pick(pointer.px, pointer.py); pointerMoved = false; }
         if (hi !== hoverIdx) { hoverIdx = hi; canvas.style.cursor = hi >= 0 ? 'pointer' : (drag ? 'grabbing' : 'grab'); }
 
         // Cámara con paralaje

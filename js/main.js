@@ -5,6 +5,47 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
+    /* 1. Modo ligero
+       Tras cargar se miden unos 2 s de fotogramas. Si la mediana pasa de 22 ms (menos de ~45 fps), el equipo
+       no llega: se pone .perf-lite en <html>, que quita desenfoques, cristal líquido y halos animados, y el
+       evento perf:lite baja la resolución del 3D. La mediana, y no la media, para que un tirón suelto al
+       cargar no cuente. Se recuerda durante la sesión para no volver a medir en cada recarga. */
+    (function perfLite() {
+        const KEY = 'perf-lite';
+        const root = document.documentElement;
+        const enable = () => {
+            if (root.classList.contains('perf-lite')) return;
+            root.classList.add('perf-lite');
+            document.dispatchEvent(new Event('perf:lite'));
+        };
+        let saved = null;
+        try { saved = sessionStorage.getItem(KEY); } catch (e) { /* Sin almacenamiento: se mide siempre. */ }
+        if (saved === '1') { enable(); return; }
+        if (saved === '0') return;
+
+        const SAMPLES = 120, LIMIT_MS = 22;
+        const measure = () => {
+            // Con la pestaña oculta no corre requestAnimationFrame: se espera a que vuelva a verse
+            if (document.hidden) { document.addEventListener('visibilitychange', measure, { once: true }); return; }
+            const deltas = [];
+            let prev = 0;
+            const tick = (t) => {
+                if (document.hidden) { measure(); return; }
+                if (prev) deltas.push(t - prev);
+                prev = t;
+                if (deltas.length < SAMPLES) { requestAnimationFrame(tick); return; }
+                deltas.sort((a, b) => a - b);
+                const slow = deltas[SAMPLES >> 1] > LIMIT_MS;
+                try { sessionStorage.setItem(KEY, slow ? '1' : '0'); } catch (e) { /* No se recordará. */ }
+                if (slow) enable();
+            };
+            requestAnimationFrame(tick);
+        };
+        // Un segundo después de la carga, cuando ya se han preparado el 3D y el cristal líquido
+        const start = () => setTimeout(measure, 1000);
+        if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+    })();
+
     /* 2. Tilt 3D de tarjetas y botones magnéticos (solo puntero fino) */
     if (window.gsap && finePointer && !reduceMotion) {
         document.querySelectorAll('.tilt-card').forEach((card) => {
@@ -102,7 +143,8 @@
         const ua = navigator.userAgent;
         const chromium = brands.length ? brands.some((b) => b.brand === 'Chromium')
             : /\bChrome\/\d/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua);
-        if (!els.length || !chromium) return;
+        // En modo ligero recordado de antes ni se preparan los mapas (son un bucle por píxel de cada elemento)
+        if (!els.length || !chromium || document.documentElement.classList.contains('perf-lite')) return;
         if (window.matchMedia('(prefers-reduced-transparency: reduce)').matches) return;
         const NS = 'http://www.w3.org/2000/svg';
         const attrs = (el, o) => Object.keys(o).forEach((k) => el.setAttribute(k, o[k]));
