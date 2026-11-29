@@ -38,8 +38,10 @@ y abrir `http://localhost:5173`.
 - Puntos de corte usados: 1240, 1100, 1020, 900, 860, 760 y 560 px. Reutilízalos antes de crear nuevos.
 - **Cristal líquido:** basta con añadir la clase `liquid-glass`; `main.js` le crea su filtro solo en Chromium y sin `prefers-reduced-transparency`. Úsalo en controles que flotan (botones, pastillas, etiquetas), no en el contenido ni en un elemento que ya esté dentro de otro cristal. El tinte va en `--lg-tint` (con `!important`), así que un hover que cambie el fondo debe cambiar esa variable, no `background`. No hay desenfoque fuera de los elementos ni barra de scroll visible.
 
+- **Modo ligero:** `main.js` mide la mediana de fotogramas tras cargar; si pasa de 22 ms (menos de ~45 fps) pone `.perf-lite` en `<html>` (sin `backdrop-filter`, cristal líquido, halos animados ni resplandor de la línea) y lanza `perf:lite`, con el que `hero.js` baja el 3D a 1x. Se recuerda en `sessionStorage` (`perf-lite`). Un efecto nuevo que la GPU recalcule en cada scroll (desenfoques, filtros) debe apagarse también en `html.perf-lite`. Para probarlo: `sessionStorage.setItem('perf-lite','1')` y recargar.
+
 ## Caché de recursos
-`index.html` carga CSS y JS con `?v=N` (ahora `v=53`). **Si cambias `styles.css` o cualquier `js/*.js`, sube el número en las 4 referencias** para que Vercel/el navegador no sirvan la versión vieja.
+`index.html` carga CSS y JS con `?v=N` (ahora `v=54`). **Si cambias `styles.css` o cualquier `js/*.js`, sube el número en las 4 referencias** para que Vercel/el navegador no sirvan la versión vieja.
 
 ## Criterios de contenido
 - Contenido **técnico y honesto**: no afirmar funcionalidades que el código de los proyectos no respalde.
