@@ -252,6 +252,36 @@ html.perf-lite .trek-path-glow { display: none; }
 .btn-hero-primary, .btn-hero-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; padding: 0.8rem 1.3rem; border-radius: 100px; font-weight: 600; font-size: 0.9rem; transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
 .btn-hero-primary { background: #fff; color: #06070a; box-shadow: 0 8px 28px rgba(255,255,255,0.18); }
 .btn-hero-primary:hover { box-shadow: 0 10px 36px rgba(255,255,255,0.35); }
+/* Anillo con brillo (.glow-ring): un arco de luz (conic-gradient) recorre un anillo fino separado 3.5px del botón,
+   para que el arco blanco no se funda con su fondo blanco (::before), y una copia desenfocada hace de halo (::after).
+   Solo para las acciones principales sobre fondo blanco. El radio del anillo es el del botón (--ring-r) + 5px.
+   @property deja animar el ángulo; sin soporte, el 0deg de reserva deja el arco quieto (sin él parpadearía).
+   Los pseudo-elementos van detrás del botón (isolation + z-index -1) para que el halo no empañe el texto.
+   Con .glow-ring--hover solo aparece y gira al pasar el ratón (si hay ratón: en táctil el hover se queda pegado)
+   o con el foco del teclado. Sin animación con reduced-motion y sin halo en modo ligero */
+@property --ring-angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.glow-ring { position: relative; isolation: isolate; }
+.glow-ring::before, .glow-ring::after {
+    content: ''; position: absolute; z-index: -1; inset: -5px; padding: 1.5px; border-radius: calc(var(--ring-r, 100px) + 5px); pointer-events: none;
+    --ring-silver: color-mix(in srgb, var(--text-secondary) 35%, transparent);
+    background: conic-gradient(from var(--ring-angle, 0deg), transparent 0deg, var(--ring-silver) 50deg, var(--text-primary) 90deg, var(--ring-silver) 130deg, transparent 180deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    animation: ringSpin 4s linear infinite; transition: opacity 0.3s ease;
+}
+.glow-ring::after { filter: blur(6px); opacity: 0.85; }
+.glow-ring:hover::after { opacity: 1; }
+.glow-ring--hover::before, .glow-ring--hover::after { opacity: 0; animation-play-state: paused; }
+.glow-ring--hover:focus-visible::before { opacity: 1; animation-play-state: running; }
+.glow-ring--hover:focus-visible::after { opacity: 0.85; animation-play-state: running; }
+@media (hover: hover) {
+    .glow-ring--hover:hover::before { opacity: 1; animation-play-state: running; }
+    .glow-ring--hover:hover::after { opacity: 0.85; animation-play-state: running; }
+}
+@keyframes ringSpin { to { --ring-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .glow-ring::before, .glow-ring::after { animation: none; } }
+html.perf-lite .glow-ring::before { animation: none; }
+html.perf-lite .glow-ring::after { display: none; }
 .btn-hero-secondary { background: rgba(255,255,255,0.06); border: 1px solid var(--border-card); color: #fff; }
 .btn-hero-secondary:hover { background: rgba(255,255,255,0.14); border-color: var(--border-hover); }
 
@@ -395,7 +425,7 @@ a.app-mockup-frame { display: block; color: inherit; text-decoration: none; curs
 .pillar-desc p { font-size: 0.84rem; color: var(--text-muted); line-height: 1.5; }
 .tech-chip { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.7rem; border-radius: 8px; border: 1px solid var(--border-card); background: rgba(255,255,255,0.04); font-size: 0.76rem; color: var(--text-secondary); }
 .btn-project-cta, .btn-project-secondary { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.4rem; border-radius: 12px; font-weight: 600; font-size: 0.9rem; transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
-.btn-project-cta { background: #fff; color: #06070a; }
+.btn-project-cta { --ring-r: 12px; background: #fff; color: #06070a; }
 .btn-project-cta:hover { box-shadow: 0 10px 30px rgba(255,255,255,0.3); }
 .btn-project-secondary { border: 1px solid var(--border-card); background: rgba(255,255,255,0.06); }
 .btn-project-secondary:hover { background: rgba(255,255,255,0.14); border-color: var(--border-hover); }
