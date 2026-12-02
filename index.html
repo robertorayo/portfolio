@@ -417,13 +417,13 @@
                                         </div>
                                         <div class="chrome-address-bar">
                                             <i class="fas fa-lock"></i>
-                                            <span>agente-citas-telegram.onrender.com / panel</span>
+                                            <span>agente-citas-telegram.onrender.com</span>
                                         </div>
                                         <div class="chrome-badge liquid-glass"><i class="fab fa-node-js"></i> Node + Laravel</div>
                                     </div>
                                     <div class="mockup-image-wrapper">
-                                        <img src="agente-citas-panel.jpg?v=2" loading="lazy" width="1440" height="807"
-                                            alt="Agente de citas: panel de recepción con una conversación pasada a una persona"
+                                        <img src="agente-citas-web.jpg" loading="lazy" width="1440" height="807"
+                                            alt="Agente de citas: web de la clínica ficticia con una conversación de ejemplo en la que el asistente ofrece horas y muestra la cita"
                                             class="mockup-screenshot-img">
                                         <span class="demo-pill liquid-glass"><i class="fas fa-arrow-up-right-from-square"></i> Ver demo</span>
                                     </div>
@@ -436,8 +436,8 @@
                                     <h3>Agente de citas con IA</h3>
                                     <p class="project-lead">
                                         Asistente para un centro médico ficticio que atiende por Telegram y por chat web.
-                                        Entiende mensajes escritos con normalidad, consulta huecos, reserva y cancela
-                                        citas, y pasa la conversación a una persona del centro cuando hace falta.
+                                        Entiende mensajes escritos con normalidad, consulta huecos, reserva, cambia y
+                                        cancela citas, y pasa la conversación a una persona del centro cuando hace falta.
                                     </p>
                                 </div>
 
@@ -480,8 +480,9 @@
                                         <div class="pillar-bullet"><i class="fas fa-robot"></i></div>
                                         <div class="pillar-desc">
                                             <h4>IA con herramientas</h4>
-                                            <p>Un modelo de lenguaje consulta la agenda con herramientas, cada una una
-                                                llamada a la API, y solo reserva o cancela tras confirmarlo con el paciente.</p>
+                                            <p>Un modelo de lenguaje consulta la agenda con herramientas y ofrece lo que
+                                                encuentra como botones. Para reservar, cambiar o cancelar solo propone: la
+                                                cita no cambia hasta que el paciente pulsa confirmar.</p>
                                         </div>
                                     </div>
                                     <div class="pillar-row">
@@ -505,12 +506,12 @@
                             </div>
 
                             <details class="project-more">
-                                <summary aria-label="Ver detalles de el agente de citas: datos, decisiones y ejemplos"><span>Ver detalles</span><span class="project-more__hint">datos, decisiones y ejemplos</span><i class="fas fa-plus liquid-glass" aria-hidden="true"></i></summary>
+                                <summary aria-label="Ver detalles del agente de citas: datos, decisiones y ejemplos"><span>Ver detalles</span><span class="project-more__hint">datos, decisiones y ejemplos</span><i class="fas fa-plus liquid-glass" aria-hidden="true"></i></summary>
                                 <div class="project-extra">
                                 <div class="project-facts" aria-label="Datos del repositorio">
                                     <div class="fact"><b>2</b><span>canales</span></div>
-                                    <div class="fact"><b>7</b><span>herramientas de IA</span></div>
-                                    <div class="fact"><b>90</b><span>tests</span></div>
+                                    <div class="fact"><b>8</b><span>herramientas de IA</span></div>
+                                    <div class="fact"><b>129</b><span>tests</span></div>
                                     <div class="fact"><b>2</b><span>servicios</span></div>
                                 </div>
 
@@ -518,7 +519,7 @@
                                     <div class="decision">
                                         <span class="decision-kicker">DECISIÓN</span>
                                         <h4>Botones e IA a la vez</h4>
-                                        <p>Pedir, ver y cancelar citas funciona con botones sin IA; el texto libre pasa por
+                                        <p>Pedir, ver, cambiar y cancelar citas funciona con botones sin IA; el texto libre pasa por
                                             el modelo. Los pasos de los botones están en un JSON que se valida al arrancar. Si la IA falla, el bot sigue
                                             atendiendo con el menú.</p>
                                     </div>
@@ -526,7 +527,7 @@
                                         <span class="decision-kicker">DECISIÓN</span>
                                         <h4>El servidor decide quién es el usuario</h4>
                                         <p>El modelo elige qué herramienta usar, pero el paciente lo pone el servidor. Un
-                                            mensaje manipulado no puede consultar ni cancelar citas de otra persona.</p>
+                                            mensaje manipulado no puede consultar, cambiar ni cancelar citas de otra persona.</p>
                                     </div>
                                 </div>
 
