@@ -35,13 +35,13 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="vendor/fonts/outfit-1.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="vendor/fonts/fonts.css">
-    <link rel="stylesheet" href="styles.css?v=56">
+    <link rel="stylesheet" href="styles.css?v=57">
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
     <script src="vendor/lib/three.min.js" defer></script>
     <script src="vendor/lib/gsap.min.js" defer></script>
-    <script src="js/hero.js?v=56" defer></script>
-    <script src="js/trail.js?v=56" defer></script>
-    <script src="js/main.js?v=56" defer></script>
+    <script src="js/hero.js?v=57" defer></script>
+    <script src="js/trail.js?v=57" defer></script>
+    <script src="js/main.js?v=57" defer></script>
 </head>
 
 <body>
@@ -233,9 +233,13 @@
                                         <div class="chrome-badge liquid-glass"><i class="fas fa-bolt"></i> React + Vite</div>
                                     </div>
                                     <div class="mockup-image-wrapper">
-                                        <img src="distributech-dashboard.png" loading="lazy" width="1024" height="491"
-                                            alt="DistribuTech Pro: panel de administración"
-                                            class="mockup-screenshot-img">
+                                        <picture>
+                                            <source type="image/avif" srcset="distributech-dashboard-640.avif 640w, distributech-dashboard-1024.avif 1024w"
+                                                sizes="(max-width: 900px) 86vw, min(46vw, 573px)">
+                                            <img src="distributech-dashboard.png" loading="lazy" width="1024" height="491"
+                                                alt="DistribuTech Pro: panel de administración"
+                                                class="mockup-screenshot-img">
+                                        </picture>
                                         <span class="demo-pill liquid-glass"><i class="fas fa-arrow-up-right-from-square"></i> Ver demo</span>
                                     </div>
                                 </a>
@@ -422,9 +426,13 @@
                                         <div class="chrome-badge liquid-glass"><i class="fab fa-node-js"></i> Node + Laravel</div>
                                     </div>
                                     <div class="mockup-image-wrapper">
-                                        <img src="agente-citas-web.jpg" loading="lazy" width="1440" height="807"
-                                            alt="Agente de citas: web de la clínica ficticia con una conversación de ejemplo en la que el asistente ofrece horas y muestra la cita"
-                                            class="mockup-screenshot-img">
+                                        <picture>
+                                            <source type="image/avif" srcset="agente-citas-web-640.avif 640w, agente-citas-web-1024.avif 1024w, agente-citas-web-1440.avif 1440w"
+                                                sizes="(max-width: 900px) 86vw, min(46vw, 573px)">
+                                            <img src="agente-citas-web.jpg" loading="lazy" width="1440" height="807"
+                                                alt="Agente de citas: web de la clínica ficticia con una conversación de ejemplo en la que el asistente ofrece horas y muestra la cita"
+                                                class="mockup-screenshot-img">
+                                        </picture>
                                         <span class="demo-pill liquid-glass"><i class="fas fa-arrow-up-right-from-square"></i> Ver demo</span>
                                     </div>
                                 </a>
@@ -588,9 +596,13 @@
                                         <div class="chrome-badge liquid-glass"><i class="fas fa-water"></i> WebGL + GSAP</div>
                                     </div>
                                     <div class="mockup-image-wrapper">
-                                        <img src="banos-celsius-web.jpg" loading="lazy" width="1424" height="807"
-                                            alt="Baños Celsius: portada con el agua en movimiento, el símbolo del grado medio sumergido y el titular «De 4 a 90 grados»"
-                                            class="mockup-screenshot-img">
+                                        <picture>
+                                            <source type="image/avif" srcset="banos-celsius-web-640.avif 640w, banos-celsius-web-1024.avif 1024w, banos-celsius-web-1424.avif 1424w"
+                                                sizes="(max-width: 900px) 86vw, min(46vw, 573px)">
+                                            <img src="banos-celsius-web.jpg" loading="lazy" width="1424" height="807"
+                                                alt="Baños Celsius: portada con el agua en movimiento, el símbolo del grado medio sumergido y el titular «De 4 a 90 grados»"
+                                                class="mockup-screenshot-img">
+                                        </picture>
                                         <span class="demo-pill liquid-glass"><i class="fas fa-arrow-up-right-from-square"></i> Ver demo</span>
                                     </div>
                                 </a>
@@ -748,8 +760,12 @@
                                         <div class="chrome-badge liquid-glass"><i class="fas fa-bolt"></i> JS + Canvas</div>
                                     </div>
                                     <div class="mockup-image-wrapper">
-                                        <img src="shenron-preview.jpg" loading="lazy" width="1024" height="495"
-                                            alt="Shenron: experiencia web inmersiva" class="mockup-screenshot-img">
+                                        <picture>
+                                            <source type="image/avif" srcset="shenron-preview-640.avif 640w, shenron-preview-1024.avif 1024w"
+                                                sizes="(max-width: 900px) 86vw, min(46vw, 573px)">
+                                            <img src="shenron-preview.jpg" loading="lazy" width="1024" height="495"
+                                                alt="Shenron: experiencia web inmersiva" class="mockup-screenshot-img">
+                                        </picture>
                                         <span class="demo-pill liquid-glass"><i class="fas fa-arrow-up-right-from-square"></i> Ver demo</span>
                                     </div>
                                 </a>
@@ -863,8 +879,12 @@
                     <div class="contact-banner glass-card reveal-fade" data-trail-card="2">
                         <div class="contact-rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
                         <div class="contact-banner-content">
-                            <img class="contact-photo" src="foto-roberto.webp" alt="Roberto Borrallo Álvarez"
-                                width="480" height="480" loading="lazy" decoding="async">
+                            <picture>
+                                <source type="image/avif" srcset="foto-roberto-144.avif 144w, foto-roberto-272.avif 272w, foto-roberto-408.avif 408w"
+                                    sizes="clamp(96px, 14vw, 136px)">
+                                <img class="contact-photo" src="foto-roberto.webp" alt="Roberto Borrallo Álvarez"
+                                    width="480" height="480" loading="lazy" decoding="async">
+                            </picture>
                             <h2 class="contact-title">¿Construimos algo que <em>merezca la pena</em>?</h2>
                             <p class="contact-text">
                                 Estoy disponible para nuevos retos, proyectos de software y consultas sobre
@@ -911,8 +931,12 @@
                 <div class="footer-top">
                     <div class="footer-col-identity">
                         <div class="footer-brand">
-                            <img class="footer-photo" src="foto-roberto.webp" alt="" width="480" height="480"
-                                loading="lazy" decoding="async">
+                            <picture>
+                                <source type="image/avif" srcset="foto-roberto-144.avif 144w, foto-roberto-272.avif 272w, foto-roberto-408.avif 408w"
+                                    sizes="48px">
+                                <img class="footer-photo" src="foto-roberto.webp" alt="" width="480" height="480"
+                                    loading="lazy" decoding="async">
+                            </picture>
                             <div>
                                 <h3 class="footer-name">Roberto Borrallo Álvarez</h3>
                                 <p class="footer-role">Desarrollador web full-stack junior</p>
