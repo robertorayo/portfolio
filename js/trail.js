@@ -157,6 +157,8 @@
                     if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
                     const p = n.parentElement;
                     if (!p || p.closest('.glass-card, .project-showcase, .hero-stage')) return NodeFilter.FILTER_REJECT;
+                    // El texto de un desplegable cerrado no se ve, pero el navegador le sigue dando medidas
+                    if (p.closest('details:not([open])') && !p.closest('summary')) return NodeFilter.FILTER_REJECT;
                     return NodeFilter.FILTER_ACCEPT;
                 }
             });
