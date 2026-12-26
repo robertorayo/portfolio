@@ -35,13 +35,13 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" href="vendor/fonts/outfit-1.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="vendor/fonts/fonts.css">
-    <link rel="stylesheet" href="styles.css?v=57">
+    <link rel="stylesheet" href="styles.css?v=58">
     <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
     <script src="vendor/lib/three.min.js" defer></script>
     <script src="vendor/lib/gsap.min.js" defer></script>
-    <script src="js/hero.js?v=57" defer></script>
-    <script src="js/trail.js?v=57" defer></script>
-    <script src="js/main.js?v=57" defer></script>
+    <script src="js/hero.js?v=58" defer></script>
+    <script src="js/trail.js?v=58" defer></script>
+    <script src="js/main.js?v=58" defer></script>
 </head>
 
 <body>
@@ -926,6 +926,27 @@
                             </div>
                         </div>
                     </article>
+
+                    <details class="side-drawer reveal-fade">
+                        <summary>Proyectos artísticos <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+                        <div class="side-drawer__body">
+                            <picture>
+                                <source type="image/avif" srcset="legendarias-web-400.avif 400w, legendarias-web-800.avif 800w"
+                                    sizes="(max-width: 560px) 90vw, min(30vw, 380px)">
+                                <img src="legendarias-web.jpg" loading="lazy" width="800" height="500"
+                                    alt="Portada de Repes, Las legendarias: un sobre negro con una corona dorada que brilla">
+                            </picture>
+                            <div>
+                                <h3>Repes · Las legendarias</h3>
+                                <p class="side-drawer__text">Escaparate de cartas en 3D: un sobre que se abre, 22 cartas con su propio
+                                    escenario y una galaxia con las 74 de la colección. Hecho con Three.js, GSAP y TypeScript.</p>
+                                <a class="side-drawer__link" href="https://repes-legendarias-e53adde5c9.vercel.app" target="_blank"
+                                    rel="noopener noreferrer">Ver la web</a>
+                                <p class="fan-note"><i class="fas fa-circle-info" aria-hidden="true"></i> Proyecto de fans, sin relación con las
+                                    marcas ni las personas que salen en las cartas.</p>
+                            </div>
+                        </div>
+                    </details>
                 </div>
             </section>
 

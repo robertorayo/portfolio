@@ -43,7 +43,7 @@ y abrir `http://localhost:5173`.
 - **Modo ligero:** `main.js` mide la mediana de fotogramas tras cargar; si pasa de 22 ms (menos de ~45 fps) pone `.perf-lite` en `<html>` (sin `backdrop-filter`, cristal líquido, halos animados, resplandor de la línea ni giro y halo de `.glow-ring`) y lanza `perf:lite`, con el que `hero.js` baja el 3D a 1x. Se recuerda en `sessionStorage` (`perf-lite`). Un efecto nuevo que la GPU recalcule en cada scroll (desenfoques, filtros) debe apagarse también en `html.perf-lite`. Para probarlo: `sessionStorage.setItem('perf-lite','1')` y recargar.
 
 ## Caché de recursos
-`index.html` carga CSS y JS con `?v=N` (ahora `v=57`). **Si cambias `styles.css` o cualquier `js/*.js`, sube el número en las 4 referencias** para que Vercel/el navegador no sirvan la versión vieja.
+`index.html` carga CSS y JS con `?v=N` (ahora `v=58`). **Si cambias `styles.css` o cualquier `js/*.js`, sube el número en las 4 referencias** para que Vercel/el navegador no sirvan la versión vieja.
 
 ## Criterios de contenido
 - Contenido **técnico y honesto**: no afirmar funcionalidades que el código de los proyectos no respalde.
